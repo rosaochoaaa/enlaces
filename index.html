@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Enlaces de Rosa Ochoa: calendario de eventos en Caracas, WhatsApp, LinkedIn, Instagram y correo.">
+<meta name="description" content="Enlaces de Rosa Ochoa: agenda de eventos, LinkedIn e Instagram.">
 <style>body{margin:0}</style>
 <title>Rosa Ochoa Enlaces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,25 +186,9 @@
     </ul>
   </nav>
 
-  <div class="mail">
-    <code id="email">r8acreative@gmail.com</code>
-    <button class="copy" id="copy" type="button">Copiar correo</button>
-  </div>
 
   <footer>Rosa Ochoa © 2026</footer>
 </div>
 
-<script>
-  document.getElementById("copy").addEventListener("click", function () {
-    var btn = this, el = document.getElementById("email");
-    function done() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar correo"; }, 1800); }
-    function fallback() {
-      var r = document.createRange(); r.selectNodeContents(el);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = "Selecciona y copia";
-    }
-    try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
-  });
-</script>
 </body>
 </html>
