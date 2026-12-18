@@ -134,10 +134,29 @@
   .link.featured { animation-duration: 3.4s; }
   .go { animation: nudge 2.4s ease-in-out infinite; }
   @keyframes nudge { 0%,100% { translate: 0 0; } 50% { translate: 3px 0; } }
+
+  .wa-menu { margin: 8px 6px 2px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--glass); border: 1px solid var(--glass-line); border-radius: 22px;
+    -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: 0 6px 22px rgba(160, 90, 20, .08); animation: drop .25s ease-out; }
+  .wa-menu[hidden] { display: none; }
+  .wa-menu p { margin: 0 4px 2px; font-size: 12px; color: var(--muted); }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 14px; border-radius: 16px; background: rgba(255, 255, 255, .7);
+    border: 1px solid rgba(29, 23, 18, .08); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 400;
+    transition: background .2s ease, border-color .2s ease; }
+  .opt svg { width: 14px; height: 14px; flex: none; color: var(--tangerine); }
+  .opt:hover { background: #fff; border-color: var(--tangerine); }
+  .opt:focus-visible { outline: 1.5px solid var(--tangerine); outline-offset: 2px; }
+  #wa .go svg { transition: transform .25s ease; }
+  #wa[aria-expanded="true"] .go { background: var(--tangerine); }
+  #wa[aria-expanded="true"] .go svg { transform: rotate(90deg); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .b1, .b2, .b3, .b4 { animation-duration: 40s; }
     .ring::before, .ring::after { animation: none; }
     .link, .go { transition: none; animation: none; }
+    .wa-menu { animation: none; }
   }
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"a5a02cf44808af755a35a39eb13f3a07"})});</script>
@@ -170,11 +189,17 @@
         </a>
       </li>
       <li>
-        <a class="link" href="https://wa.me/584142110021?text=Hola%20Rosa%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20enlaces.%0A%0ANombre%3A%20%0AProyecto%3A%20%0AObjetivo%20de%20la%20conexi%C3%B3n%3A%20" target="_blank" rel="noreferrer">
+        <a class="link" id="wa" aria-expanded="false" aria-controls="wa-menu" href="https://wa.me/584142110021?text=Hola%20Rosa%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20enlaces.%0A%0ANombre%3A%20%0AProyecto%3A%20%0AObjetivo%20de%20la%20conexi%C3%B3n%3A%20" target="_blank" rel="noreferrer">
           <span class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
           <span class="txt"><b>WhatsApp</b><span>+58 414 211 0021</span></span>
           <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
+        <div class="wa-menu" id="wa-menu" hidden>
+          <p>¿Sobre qué quieres hablar?</p>
+          <a class="opt" href="https://wa.me/584142110021?text=Hola%20Rosa%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20enlaces%20sobre%3A%20Hola%20Rami.%0A%0ANombre%3A%20%0AProyecto%3A%20%0AObjetivo%20de%20la%20conexi%C3%B3n%3A%20" target="_blank" rel="noreferrer"><span>Hola Rami</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="opt" href="https://wa.me/584142110021?text=Hola%20Rosa%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20enlaces%20sobre%3A%20SheLeads.%0A%0ANombre%3A%20%0AProyecto%3A%20%0AObjetivo%20de%20la%20conexi%C3%B3n%3A%20" target="_blank" rel="noreferrer"><span>SheLeads</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="opt" href="https://wa.me/584142110021?text=Hola%20Rosa%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20enlaces%20sobre%3A%20Servicios%20de%20marketing%20y%20marca%20personal.%0A%0ANombre%3A%20%0AProyecto%3A%20%0AObjetivo%20de%20la%20conexi%C3%B3n%3A%20" target="_blank" rel="noreferrer"><span>Servicios de marketing y marca personal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </li>
       <li>
         <a class="link" href="https://www.linkedin.com/in/rosaochoaaa/" target="_blank" rel="noreferrer">
@@ -197,5 +222,17 @@
   <footer>Rosa Ochoa © 2026</footer>
 </div>
 
+<script>
+  (function () {
+    var btn = document.getElementById("wa"), menu = document.getElementById("wa-menu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  })();
+</script>
 </body>
 </html>
